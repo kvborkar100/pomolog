@@ -1,0 +1,23 @@
+# SwiftPM / build output
+.build/
+.swiftpm/
+build/
+*.dmg
+*.sha256
+
+# Xcode
+xcuserdata/
+*.xcodeproj/
+DerivedData/
+
+# macOS
+.DS_Store
+
+# Local tooling / assistant state (may contain personal paths)
+.claude/
+
+# Never commit signing material
+*.p12
+*.cer
+*.mobileprovision
+*.p8
