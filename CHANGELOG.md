@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Renamed the app from Pomodoro to Pomolog: bundle `Pomolog.app`, bundle ID `dev.pomolog.app`,
+  history in `~/Library/Application Support/Pomolog/`, env var `POMOLOG_DATA_DIR`. Settings and
+  history from a 1.0.0 install are not carried over.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added
@@ -17,4 +24,4 @@ All notable changes to this project are documented here. The format follows
 - Optional daily-note session log (respects Daily Notes / Periodic Notes settings).
 - Universal (Apple Silicon + Intel) DMG packaging and a GitHub Actions release workflow.
 
-[1.0.0]: https://github.com/kvborkar100/pomodoro/releases/tag/v1.0.0
+[1.0.0]: https://github.com/kvborkar100/pomolog/releases/tag/v1.0.0

@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import Pomodoro
+@testable import Pomolog
 
 @Suite("Time formatting")
 struct TimeFormatTests {

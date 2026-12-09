@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="Resources/AppIcon-readme.png" width="128" alt="Pomodoro app icon">
+<img src="Resources/AppIcon-readme.png" width="128" alt="Pomolog app icon">
 
-# Pomodoro
+# Pomolog
 
 **A calm, native macOS focus timer that works on your real tasks in Obsidian.**
 
-[![CI](https://github.com/kvborkar100/pomodoro/actions/workflows/ci.yml/badge.svg)](https://github.com/kvborkar100/pomodoro/actions/workflows/ci.yml)
+[![CI](https://github.com/kvborkar100/pomolog/actions/workflows/ci.yml/badge.svg)](https://github.com/kvborkar100/pomolog/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue)
 ![Swift 6](https://img.shields.io/badge/Swift-6-orange)
 
-[**Download the latest DMG**](https://github.com/kvborkar100/pomodoro/releases/latest) · [Obsidian integration](#obsidian-integration) · [Build from source](#build-from-source)
+[**Download the latest DMG**](https://github.com/kvborkar100/pomolog/releases/latest) · [Obsidian integration](#obsidian-integration) · [Build from source](#build-from-source)
 
 </div>
 
 <!-- TODO: add a screenshot, e.g. docs/screenshot.png, and embed it here. -->
 
-Pomodoro is a small SwiftUI menu bar app. It does the usual things well (focus and break
+Pomolog is a small SwiftUI menu bar app. It does the usual things well (focus and break
 timers, history, a menu bar countdown) and adds one thing most timers don't: it reads the
 tasks already in your **Obsidian vault**, counts pomodoros on them, and ticks them off when
 you're done. A task can take as many sessions as it needs.
@@ -27,8 +27,8 @@ you're done. A task can take as many sessions as it needs.
 
 ## Install
 
-1. Download `Pomodoro-<version>.dmg` from the [latest release](https://github.com/kvborkar100/pomodoro/releases/latest).
-2. Open it and drag **Pomodoro** to **Applications**.
+1. Download `Pomolog-<version>.dmg` from the [latest release](https://github.com/kvborkar100/pomolog/releases/latest).
+2. Open it and drag **Pomolog** to **Applications**.
 3. Launch it. A timer icon appears in your menu bar; closing the window keeps it running there.
 
 Requires **macOS 14 (Sonoma) or later**.
@@ -40,15 +40,15 @@ Apple Developer account). macOS will therefore say it can't verify the app. This
 for any unnotarized app. To open it once:
 
 - **macOS 15 and later:** try to open the app, dismiss the warning, then go to
-  **System Settings → Privacy & Security**, scroll to the message about Pomodoro, and click
+  **System Settings → Privacy & Security**, scroll to the message about Pomolog, and click
   **Open Anyway**.
 - **macOS 14:** right-click the app → **Open** → **Open**.
-- **Or, from Terminal:** `xattr -dr com.apple.quarantine /Applications/Pomodoro.app`
+- **Or, from Terminal:** `xattr -dr com.apple.quarantine /Applications/Pomolog.app`
 
 You can verify your download against the `.sha256` file attached to each release:
 
 ```bash
-shasum -a 256 -c Pomodoro-<version>.dmg.sha256
+shasum -a 256 -c Pomolog-<version>.dmg.sha256
 ```
 
 If you'd rather not trust a binary, [build it yourself](#build-from-source); it takes one command.
@@ -74,7 +74,7 @@ If you'd rather not trust a binary, [build it yourself](#build-from-source); it 
 
 ## Obsidian integration
 
-Connect a vault in **Settings → Obsidian vault → Choose…**. Pomodoro scans your notes for
+Connect a vault in **Settings → Obsidian vault → Choose…**. Pomolog scans your notes for
 open tasks and keeps the list fresh as you edit in Obsidian. Obsidian does not need to be
 running, and no plugin is required.
 
@@ -93,7 +93,7 @@ format is read too: due date `📅`, priority `🔺 ⏫ 🔼 🔽 ⏬`, and recu
 - [ ] Write the design doc 📅 2026-12-12 ⏫ 🍅 1/4
 ```
 
-`🍅 done/estimate` is Pomodoro's own field. It's plain text on the task line, so you can read
+`🍅 done/estimate` is Pomolog's own field. It's plain text on the task line, so you can read
 and edit it in Obsidian as well.
 
 ### The workflow
@@ -109,7 +109,7 @@ and edit it in Obsidian as well.
 
 ### Exactly what gets written
 
-Pomodoro edits **one line** of one note per action, and nothing else:
+Pomolog edits **one line** of one note per action, and nothing else:
 
 | Action | Line before | Line after |
 |---|---|---|
@@ -117,7 +117,7 @@ Pomodoro edits **one line** of one note per action, and nothing else:
 | More focus sessions | `… 🍅 1/4 ^pomo-a1b2c3` | `… 🍅 2/4 ^pomo-a1b2c3` |
 | Mark done | `- [ ] Write doc 🍅 3/4 ^pomo-a1b2c3` | `- [x] Write doc 🍅 3/4 ✅ 2026-12-09 ^pomo-a1b2c3` |
 
-The `^pomo-xxxxxx` suffix is a standard Obsidian block ID. It's added the first time Pomodoro
+The `^pomo-xxxxxx` suffix is a standard Obsidian block ID. It's added the first time Pomolog
 writes to a task, so the task is still found after you reorder or edit the note.
 
 ### Optional: daily-note session log
@@ -154,7 +154,7 @@ Your notes are your data, so writes are deliberately conservative:
 
 ### Limitations
 
-- Recurring tasks (`🔁`) are counted but never ticked off by Pomodoro: only the Tasks plugin
+- Recurring tasks (`🔁`) are counted but never ticked off by Pomolog: only the Tasks plugin
   can create the next occurrence correctly. Tick those in Obsidian.
 - Only open `- [ ]` tasks are listed. Dataview inline fields like `[due:: …]` aren't parsed.
 - If you use Obsidian Sync, iCloud or another sync tool, the conflict check is best-effort.
@@ -162,12 +162,12 @@ Your notes are your data, so writes are deliberately conservative:
 
 ## Privacy
 
-Pomodoro makes no network connections and collects nothing. Everything stays on your Mac:
+Pomolog makes no network connections and collects nothing. Everything stays on your Mac:
 
 | Data | Location |
 |---|---|
-| Session history | `~/Library/Application Support/Pomodoro/sessions.json` |
-| Settings | `~/Library/Preferences/dev.pomodoro.app.plist` |
+| Session history | `~/Library/Application Support/Pomolog/sessions.json` |
+| Settings | `~/Library/Preferences/dev.pomolog.app.plist` |
 | Your vault | Only the folder you choose, only when you connect it |
 
 Session history stores the task title and (for Obsidian tasks) the note path. Notification
@@ -178,13 +178,13 @@ banners show the task title, so on a shared or locked screen they're visible the
 You need the Swift toolchain only (Xcode **or** the Command Line Tools, `xcode-select --install`).
 
 ```bash
-git clone https://github.com/kvborkar100/pomodoro.git
-cd pomodoro
+git clone https://github.com/kvborkar100/pomolog.git
+cd pomolog
 
-./build_app.sh            # → build/Pomodoro.app (universal, release)
-open build/Pomodoro.app
+./build_app.sh            # → build/Pomolog.app (universal, release)
+open build/Pomolog.app
 
-scripts/make_dmg.sh       # → build/Pomodoro-<version>.dmg + .sha256
+scripts/make_dmg.sh       # → build/Pomolog-<version>.dmg + .sha256
 swift run                 # or run straight from SwiftPM while developing
 ```
 
@@ -204,8 +204,8 @@ Tools alone. CI runs them on every push.
 ## Project layout
 
 ```
-Sources/Pomodoro/
-  PomodoroApp.swift        App entry, menu bar extra
+Sources/Pomolog/
+  PomologApp.swift         App entry, menu bar extra
   AppModel.swift           App-lifetime wiring: timer ↔ history ↔ vault ↔ notifications
   TimerEngine.swift        @Observable countdown engine (Swift Concurrency)
   Notifications.swift      Local notifications + action routing
@@ -218,7 +218,7 @@ Sources/Pomodoro/
     DailyLog.swift         Daily-note path resolution and log formatting
     EstimateProgress.swift Pomodoro estimate ring logic
   Views/                   Timer, History, Settings, tab shell
-Tests/PomodoroTests/       Swift Testing suites
+Tests/PomologTests/        Swift Testing suites
 scripts/                   Icon generator, DMG packaging, notarization
 ```
 

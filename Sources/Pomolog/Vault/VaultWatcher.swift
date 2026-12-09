@@ -7,7 +7,7 @@ import CoreServices
 final class VaultWatcher: @unchecked Sendable {
     let rootPath: String
     private let onChange: @Sendable () -> Void
-    private let queue = DispatchQueue(label: "pomodoro.vault-watcher", qos: .utility)
+    private let queue = DispatchQueue(label: "pomolog.vault-watcher", qos: .utility)
     private var stream: FSEventStreamRef?
 
     /// `rootPath` must already be resolved (see `VaultPaths.rootURL`) — FSEvents reports real paths.

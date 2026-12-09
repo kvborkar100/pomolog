@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Pomodoro",
+    name: "Pomolog",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "Pomodoro",
-            path: "Sources/Pomodoro",
+            name: "Pomolog",
+            path: "Sources/Pomolog",
             swiftSettings: [
                 .swiftLanguageMode(.v6)
             ]
@@ -15,9 +15,9 @@ let package = Package(
         // Swift Testing suite. Needs a full Xcode toolchain to run (`swift test`):
         // the Command Line Tools alone don't ship the Testing macro plugin.
         .testTarget(
-            name: "PomodoroTests",
-            dependencies: ["Pomodoro"],
-            path: "Tests/PomodoroTests"
+            name: "PomologTests",
+            dependencies: ["Pomolog"],
+            path: "Tests/PomologTests"
         )
     ]
 )

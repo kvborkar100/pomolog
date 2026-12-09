@@ -5,8 +5,8 @@ Thanks for helping out. This is a small, dependency-free SwiftUI app, and I'd li
 ## Getting started
 
 ```bash
-git clone https://github.com/kvborkar100/pomodoro.git
-cd pomodoro
+git clone https://github.com/kvborkar100/pomolog.git
+cd pomolog
 swift run                      # run from SwiftPM
 ARCHS=native ./build_app.sh    # build a local .app quickly
 ```
@@ -21,7 +21,7 @@ macro plugin. CI runs the suite on every pull request.
 - **Keep logic out of views.** Parsing, grouping and formatting live in small pure types
   (`TaskLine`, `TaskGrouping`, `EstimateProgress`, `DailyLog`) so they're easy to test. Add tests
   alongside any change to them.
-- **The vault code edits people's notes.** Changes under `Sources/Pomodoro/Vault/` need extra care:
+- **The vault code edits people's notes.** Changes under `Sources/Pomolog/Vault/` need extra care:
   - fail closed: if anything is ambiguous, write nothing and surface an error;
   - validate every path with `VaultPaths.resolve` before touching the filesystem;
   - edit the minimum (one line, or one appended line) and keep writes atomic;

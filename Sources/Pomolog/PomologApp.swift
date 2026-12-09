@@ -25,12 +25,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct PomodoroApp: App {
+struct PomologApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     private let model = AppModel()
 
     var body: some Scene {
-        Window("Pomodoro", id: "main") {
+        Window("Pomolog", id: "main") {
             RootView()
                 .environment(model)
         }
@@ -74,12 +74,12 @@ private struct MenuBarContent: View {
             Button("Mark task done") { model.markLinkedTaskDone() }
         }
         Divider()
-        Button("Open Pomodoro") {
+        Button("Open Pomolog") {
             openWindow(id: "main")
             NSApp.activate(ignoringOtherApps: true)
         }
         Divider()
-        Button("Quit Pomodoro") { NSApp.terminate(nil) }
+        Button("Quit Pomolog") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }
 }

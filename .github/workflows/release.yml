@@ -65,9 +65,9 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
-          scripts/notarize.sh "build/Pomodoro-${VERSION}.dmg"
+          scripts/notarize.sh "build/Pomolog-${VERSION}.dmg"
           # Stapling changed the DMG: refresh its checksum.
-          (cd build && shasum -a 256 "Pomodoro-${VERSION}.dmg" > "Pomodoro-${VERSION}.dmg.sha256")
+          (cd build && shasum -a 256 "Pomolog-${VERSION}.dmg" > "Pomolog-${VERSION}.dmg.sha256")
 
       - name: Publish GitHub Release
         env:
@@ -75,5 +75,5 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           gh release create "$TAG" \
-            "build/Pomodoro-${VERSION}.dmg" "build/Pomodoro-${VERSION}.dmg.sha256" \
-            --title "Pomodoro ${VERSION}" --generate-notes
+            "build/Pomolog-${VERSION}.dmg" "build/Pomolog-${VERSION}.dmg.sha256" \
+            --title "Pomolog ${VERSION}" --generate-notes

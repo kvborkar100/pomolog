@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Pomodoro.app from the SwiftPM executable. No Xcode required: only the
+# Builds Pomolog.app from the SwiftPM executable. No Xcode required: only the
 # Swift toolchain (Command Line Tools) is needed.
 #
 #   ./build_app.sh                     release, universal (arm64 + x86_64), ad-hoc signed
@@ -12,7 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP="Pomodoro"
+APP="Pomolog"
 BUNDLE="build/${APP}.app"
 CONFIG="${1:-release}"
 VERSION="${VERSION:-$(tr -d '[:space:]' < VERSION)}"

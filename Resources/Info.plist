@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>Pomodoro</string>
+    <string>Pomolog</string>
     <key>CFBundleDisplayName</key>
-    <string>Pomodoro</string>
+    <string>Pomolog</string>
     <key>CFBundleIdentifier</key>
-    <string>dev.pomodoro.app</string>
+    <string>dev.pomolog.app</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleExecutable</key>
-    <string>Pomodoro</string>
+    <string>Pomolog</string>
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>CFBundleShortVersionString</key>

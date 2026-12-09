@@ -14,14 +14,14 @@ final class SessionStore {
         if let url {
             self.url = url
         } else {
-            // POMODORO_DATA_DIR lets a trial copy keep its history away from the real one.
+            // POMOLOG_DATA_DIR lets a trial copy keep its history away from the real one.
             let base: URL
-            if let dir = ProcessInfo.processInfo.environment["POMODORO_DATA_DIR"], !dir.isEmpty {
+            if let dir = ProcessInfo.processInfo.environment["POMOLOG_DATA_DIR"], !dir.isEmpty {
                 base = URL(fileURLWithPath: dir, isDirectory: true)
             } else {
                 base = FileManager.default
                     .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-                    .appendingPathComponent("Pomodoro", isDirectory: true)
+                    .appendingPathComponent("Pomolog", isDirectory: true)
             }
             try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
             self.url = base.appendingPathComponent("sessions.json")

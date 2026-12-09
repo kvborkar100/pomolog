@@ -1,13 +1,13 @@
 #!/bin/bash
-# Packages build/Pomodoro.app into build/Pomodoro-<version>.dmg with a drag-to-
+# Packages build/Pomolog.app into build/Pomolog-<version>.dmg with a drag-to-
 # Applications layout, plus a SHA-256 checksum file. Run ./build_app.sh first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION="${VERSION:-$(tr -d '[:space:]' < VERSION)}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
-APP="build/Pomodoro.app"
-DMG="build/Pomodoro-${VERSION}.dmg"
+APP="build/Pomolog.app"
+DMG="build/Pomolog-${VERSION}.dmg"
 [ -d "$APP" ] || { echo "error: $APP not found; run ./build_app.sh first" >&2; exit 1; }
 
 STAGE="$(mktemp -d)"
@@ -17,7 +17,7 @@ ln -s /Applications "$STAGE/Applications"
 
 rm -f "$DMG"
 echo "▸ Creating ${DMG}…"
-hdiutil create -volname "Pomodoro" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+hdiutil create -volname "Pomolog" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
 
 if [ "$SIGN_IDENTITY" != "-" ]; then
     codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"
